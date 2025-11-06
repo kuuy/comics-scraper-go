@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package scraper.local.comics.grpc.hls;
+option go_package = "scraper.local/comics/grpc/hls";
+
+service Hls {
+  rpc Decrypt(DecryptRequest) returns (DecryptReply) {}
+}
+
+message DecryptRequest {
+  bytes key = 1;
+  bytes iv = 2;
+  bytes ciphertext = 3;
+}
+
+message DecryptReply {
+  bytes plaintext = 1;
+}

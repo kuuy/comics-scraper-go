@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package scraper.local.comics.grpc.aes;
+option go_package = "scraper.local/comics/grpc/aes";
+
+service Aes {
+  rpc DecryptCBC(DecryptCBCRequest) returns (DecryptCBCReply) {}
+}
+
+message DecryptCBCRequest {
+  string key = 1;
+  string iv = 2;
+  bytes ciphertext = 3;
+}
+
+message DecryptCBCReply {
+  bytes plaintext = 1;
+}

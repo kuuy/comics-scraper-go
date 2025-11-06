@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package scraper.local.comics.grpc.blob;
+option go_package = "scraper.local/comics/grpc/blob";
+
+service Blob {
+  rpc Adjust(AdjustRequest) returns (AdjustReply) {}
+  rpc Convert(ConvertRequest) returns (ConvertReply) {}
+  rpc Fetch(FetchRequest) returns (FetchReply) {}
+}
+
+message AdjustRequest {
+  string id = 1;
+  bytes body = 2;
+}
+
+message AdjustReply {
+  bytes body = 1;
+}
+
+message ConvertRequest {
+  string id = 1;
+  bytes body = 2;
+}
+
+message ConvertReply {
+  bytes body = 1;
+}
+
+message FetchRequest {
+  string url = 1;
+}
+
+message FetchReply {
+  bytes body = 1;
+}

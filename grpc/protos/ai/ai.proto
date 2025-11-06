@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package scraper.local.comics.grpc.ai;
+option go_package = "scraper.local/comics/grpc/ai";
+
+service Ai {
+  rpc Translate(TranslateRequest) returns (TranslateReply) {}
+}
+
+message TranslateRequest {
+  string from = 1;
+  string to = 2;
+  repeated string contents = 3;
+}
+
+message TranslateReply {
+  repeated string contents = 1;
+}
